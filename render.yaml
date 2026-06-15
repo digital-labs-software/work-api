@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: geolocalizacion-backend
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        value: mongodb+srv://fjavii777:arranqueA1@geolocalizacion.wisxmf6.mongodb.net/geolocalizacion

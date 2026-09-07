@@ -196,7 +196,36 @@ export class AuthService {
         'Contraseña actualizada correctamente',
     };
   }
+  async loginGoogle(idToken: string) {
+    const ticket = await this.googleClient.verifyIdToken({
+      idToken,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
   
+    const payload = ticket.getPayload();
+  
+    if (!payload) {
+      throw new UnauthorizedException('Token inválido');
+    }
+  
+    const email = payload.email;
+    const nombre = payload.given_name;
+    const apellido = payload.family_name;
+    const foto = payload.picture;
+  
+    let usuario = await this.usuariosService.buscarPorEmail(email);
+  
+    if (!usuario) {
+      usuario = await this.usuariosService.crearUsuarioGoogle({
+        nombre,
+        apellido,
+        email,
+        foto,
+      });
+    }
+  
+    return this.login(usuario);
+  }
 
 
   // async loginConGoogle(idToken: string) {

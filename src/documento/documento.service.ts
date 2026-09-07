@@ -1,10 +1,16 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import axios from 'axios';
 
 @Injectable()
 export class DocumentoService {
+      constructor(
+        private readonly configService: ConfigService,
+    ) {}
 
-  private API_TOKEN = 'f0683154187582ff444747fa72abe7e8c3f9e8b1220b08567fe58513645fabeb';
+    private get apiToken() {
+        return this.configService.get<string>('DOCUMENTO_API_TOKEN');
+    }
 
   async verificar(numero: string) {
 
@@ -20,7 +26,7 @@ export class DocumentoService {
   }
 
   private async consultarDni(dni: string) {
-    const url = `https://my.apidev.pro/api/dni/${dni}?api_token=${this.API_TOKEN}`;
+    const url =`https://my.apidev.pro/api/dni/${dni}?api_token=${this.apiToken}`;
     const { data } = await axios.get(url);
 
     return {
@@ -33,7 +39,7 @@ export class DocumentoService {
   }
 
   private async consultarRuc(ruc: string) {
-    const url = `https://my.apidev.pro/api/ruc/${ruc}?api_token=${this.API_TOKEN}`;
+    const url =`https://my.apidev.pro/api/ruc/${ruc}?api_token=${this.apiToken}`;
     const { data } = await axios.get(url);
 
     return {

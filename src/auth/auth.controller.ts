@@ -77,6 +77,11 @@ export class AuthController {
       body.password,
     );
   }
+
+  @Post('google/mobile')
+  async loginGoogle(@Body() body: { idToken: string }) {
+    return this.authService.loginGoogle(body.idToken);
+  }
   // --- NUEVO: LOGIN CON GOOGLE PARA MÓVIL ---
   // @Post('google/mobile')
   // async googleMobile(@Body('idToken') idToken: string) {

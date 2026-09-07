@@ -233,6 +233,32 @@ export class UsuariosService {
 
     return usuarioConPassword;
   }
+  async crearUsuarioGoogle(data: {
+    nombre: string;
+    apellido: string;
+    email: string;
+    foto: string;
+  }) {
+  
+    const rol = await this.rolRepo.findOne({
+      where: {
+        id: 1, // trabajador por defecto
+      },
+    });
+  
+    const usuario = this.usuarioRepo.create({
+      nombre: data.nombre,
+      apellido: data.apellido,
+      email: data.email,
+      foto_url: data.foto,
+      googleAuth: true,
+      roles: [rol],
+    });
+  
+    const guardado = await this.usuarioRepo.save(usuario);
+  
+    return this.buscarPorId(guardado.id);
+  }
 
   async buscarPorEmail(email: string) {
     return this.usuarioRepo.findOne({
